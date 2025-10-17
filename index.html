@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <title>Miernik jakości hasła</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="banner">
+            <h1>Sprawdź swoje hasło</h1>
+        </div>
+
+        <div class="main">
+            <div class="left-panel">
+                <h2>Wybierz</h2>
+                <ol>
+                    <li><a href="index.html">Sprawdź swoje hasło</a></li>
+                    <li><a href="index1.html">Zasady tworzenia hasła</a></li>
+                </ol>
+            </div>
+
+            <div class="right-panel">
+
+                <p>
+                    Twoje hasło
+                    <span class="inline-row">
+                        <input id="pwdInput" type="password" placeholder="Wpisz hasło">
+                        <button id="checkBtn">Sprawdź</button>
+                    </span>
+                </p>
+
+                <div id="result" class="result"></div>
+
+                <p style="margin-top:40px; font-size:12px;">
+
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="display:inline-block; margin-right:10px;">Miernik jakości hasła</h3>
+            <div style="display:inline-block;">
+                <p>Stopkę opracował:</p>
+                <div>Dokładnie przeczytałem wszystkie instrukcje i wykonałem zadanie bez AI</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('checkBtn').addEventListener('click', function () {
+            const pwd = document.getElementById('pwdInput').value;
+            const resultDiv = document.getElementById('result');
+
+
+            if (!pwd) {
+                resultDiv.textContent = 'WPISZ HASŁO!';
+                resultDiv.className = 'result empty';
+                return;
+            }
+
+            function hasDigit(s) { return /\d/.test(s); }
+            function hasUpper(s) { return /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(s); }
+            function hasSpecial(s) { return /[^A-Za-z0-9ĄąĆćĘęŁłŃńÓóŚśŹźŻż]/.test(s); }
+
+            const len = pwd.length;
+
+            if (len >= 18 && hasDigit(pwd) && hasSpecial(pwd) && hasUpper(pwd)) {
+                resultDiv.textContent = 'BARDZO DOBRE';
+                resultDiv.className = 'result verygood';
+                return;
+            }
+
+            if (len >= 10 && len <= 17 && hasDigit(pwd)) {
+                resultDiv.textContent = 'DOBRE';
+                resultDiv.className = 'result good';
+                return;
+            }
+
+
+            if (len >= 5 && len <= 9) {
+                resultDiv.textContent = 'ŚREDNIE';
+                resultDiv.className = 'result medium';
+                return;
+            }
+
+
+            resultDiv.textContent = 'SŁABE';
+            resultDiv.className = 'result weak';
+        });
+    </script>
+</body>
+
+</html>
